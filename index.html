@@ -11,20 +11,20 @@
 <body>
 <div id="root"></div>
 <script>
-// CreateDui("https://<user>.github.io/<repo>/slide/index?image=track", 64, 16)
-// CreateDui("https://<user>.github.io/<repo>/slide/index?image=fill", 64, 16)
+// CreateDui("https://<user>.github.io/<repo>/slide/index?image=dot", 16, 16)
+// CreateDui("https://<user>.github.io/<repo>/slide/index?image=body", 8, 8)
 // CreateDui("https://<user>.github.io/<repo>/slide/index?image=knob", 32, 72)
-var image = new URLSearchParams(location.search).get('image') || 'track';
+var image = new URLSearchParams(location.search).get('image') || 'dot';
 var root = document.getElementById('root');
 
 var parts = {
-  // dark rounded track (64x16)
-  'track': function () {
-    root.style.cssText = 'inset:0;border-radius:999px;background:rgba(255,255,255,0.10);';
+  // white circle cap (16x16); Lua tints it dark for the track and white for the fill
+  'dot': function () {
+    root.style.cssText = 'inset:0;border-radius:50%;background:#ffffff;';
   },
-  // white fill bar, same color as the knob (64x16)
-  'fill': function () {
-    root.style.cssText = 'inset:0;border-radius:999px;background:#ffffff;';
+  // solid white body (8x8); stretched only in the middle, ends hidden under the caps
+  'body': function () {
+    root.style.cssText = 'inset:0;background:#ffffff;';
   },
   // white vertical pill knob with glow; inner pill 22x56 inside 32x72 padding
   'knob': function () {
